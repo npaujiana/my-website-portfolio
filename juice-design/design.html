@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nur Paujiana — Fullstack Web Developer &amp; Web Consultant</title>
+  <meta name="description" content="Personal portfolio of Nur Paujiana — Fullstack Web Developer &amp; Web Consultant helping businesses build modern, mobile-friendly websites, online stores, and custom dashboards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=IBM+Plex+Mono:wght@400;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ground: #ffffff;
+      --footer-ground: #000000;
+      --ink: #111111;
+      --ink-strong: #000000;
+      --muted-7: #777777;
+      --muted-5: #555555;
+      --muted-6: #666666;
+      --label: #222222;
+      --rule: #dddddd;
+      --rule-light: #eeeeee;
+      --divider: #d5d5d5;
+      --divider-mobile: #bbbbbb;
+      --chip-bg: #f8f8f8;
+      --tag-bg: #e3e3e3;
+      --footer-rule: #333333;
+      --footer-copy: #999999;
+
+      --font-serif: 'Tinos', Georgia, serif;
+      --font-sans: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-line: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ground);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page-column {
+      width: min(1280px, calc(100% - 130px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .monogram {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      color: var(--ink);
+      display: inline-block;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .nav-link {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Hairline Rules */
+    .section-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule);
+      border: 0;
+      margin: 0;
+      transform-origin: left center;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 64px;
+      padding-bottom: 112px;
+    }
+
+    .hero-portrait-wrap {
+      width: 520px;
+      max-width: 100%;
+      aspect-ratio: 520 / 340;
+      overflow: hidden;
+      background-color: #f3f2ef;
+    }
+
+    .hero-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 0;
+      /* ponytail: foto asli berwarna biru-merah, grayscale biar nyatu sama palet monokrom */
+      filter: grayscale(1) contrast(1.05);
+    }
+
+    .hero-intro {
+      margin: 26px 0 0;
+      max-width: 1170px;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      line-height: 44px;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      color: var(--ink);
+    }
+
+    .hero-intro .intro-muted {
+      color: var(--muted-7);
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .line-inner {
+      display: block;
+    }
+
+    .credentials {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .credential-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .credential-item + .credential-item {
+      padding-left: 20px;
+    }
+
+    .credential-divider {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--divider);
+      transform-origin: top center;
+    }
+
+    .credential-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--label);
+    }
+
+    .credential-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--label);
+    }
+
+    .credential-value {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* Sections */
+    .section {
+      padding-top: 112px;
+      padding-bottom: 112px;
+    }
+
+    .section-label-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--label);
+      margin: 0;
+    }
+
+    .label-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--label);
+      background-color: var(--tag-bg);
+      border-radius: 2px;
+      padding: 4px 6px;
+    }
+
+    .section-heading {
+      margin: 24px 0 0;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: -1.3px;
+      color: var(--ink);
+    }
+
+    .intro-heading {
+      max-width: 900px;
+    }
+
+    .services-heading {
+      max-width: 850px;
+    }
+
+    .section-para {
+      margin: 24px 0 0;
+      max-width: 920px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--muted-5);
+    }
+
+    /* Services Grid */
+    .services-section {
+      padding-bottom: 96px;
+    }
+
+    .services-grid {
+      margin-top: 100px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: var(--ground);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-name {
+      margin: 0;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-serif);
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+
+    .service-desc {
+      margin: 32px 0 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* Expertise Grid */
+    .expertise-section {
+      padding-bottom: 96px;
+    }
+
+    .expertise-grid {
+      margin-top: 96px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .expertise-card {
+      background-color: var(--ground);
+      border: 1px solid var(--rule-light);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .expertise-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: -1.3px;
+      color: var(--ink);
+    }
+
+    .expertise-desc {
+      margin: 24px 0 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* Work Grid */
+    .work-section {
+      padding-bottom: 96px;
+    }
+
+    .work-grid {
+      margin-top: 96px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .work-item {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .work-tile-frame {
+      height: 150px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .work-wordmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 220ms var(--ease-out);
+      user-select: none;
+    }
+
+    .work-item:hover .work-wordmark,
+    .work-item:focus-visible .work-wordmark {
+      transform: scale(1.03);
+    }
+
+    .tile-rekan {
+      background-color: #002b49;
+      color: #7fd3c5;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 32px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+    }
+
+    .tile-sasana {
+      background-color: #f8f8f8;
+      color: #111111;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      line-height: 26px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .tile-taekwondo {
+      background-color: #ff7032;
+      color: #111111;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .tile-landing {
+      background-color: #1d211c;
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 30px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+    }
+
+    .tile-toko {
+      background-color: #07191b;
+      color: #c9c9c9;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 30px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+    }
+
+    .tile-sales {
+      background-color: #071318;
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 28px;
+      font-weight: 400;
+      letter-spacing: -0.4px;
+    }
+
+    .tile-accounting {
+      background-color: #f8f8fa;
+      color: #111111;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 26px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+    }
+
+    .work-link-row {
+      margin-top: 8px;
+      border-top: 1px solid var(--rule-light);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .work-name {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--muted-6);
+    }
+
+    .work-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .arrow-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background-color: var(--chip-bg);
+      border-radius: 4px;
+      color: var(--ink);
+      transition: transform 220ms var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .arrow-chip svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .work-item:hover .arrow-chip,
+    .work-item:focus-visible .arrow-chip {
+      transform: translate(2px, -2px);
+    }
+
+    /* About */
+    .about-copy {
+      margin-top: 24px;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-copy p {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--muted-7);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      padding: 24px 36px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-black {
+      margin-top: 36px;
+      background-color: var(--footer-ground);
+      color: #ffffff;
+    }
+
+    .btn-black:hover,
+    .btn-black:focus-visible {
+      background-color: #111111;
+    }
+
+    .btn-black:active {
+      transform: translateY(1px);
+    }
+
+    /* Pricing */
+    .pricing-heading {
+      color: var(--muted-7);
+    }
+
+    .pricing-heading strong {
+      font-weight: 400;
+      color: var(--ink-strong);
+    }
+
+    .pricing-grid {
+      margin-top: 96px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .pricing-card {
+      background-color: var(--ground);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 160ms ease;
+    }
+
+    .pricing-card:hover,
+    .pricing-card:focus-within {
+      border-color: var(--ink);
+    }
+
+    .pricing-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: -1.3px;
+      color: var(--ink);
+    }
+
+    .pricing-price {
+      margin: 24px 0 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .pricing-contact {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      align-self: flex-start;
+    }
+
+    .pricing-contact:hover .arrow-chip,
+    .pricing-contact:focus-visible .arrow-chip {
+      transform: translate(2px, -2px);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 112px;
+      margin-bottom: 24px;
+      background-color: var(--footer-ground);
+      border-radius: 8px;
+      padding: 32px;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .footer-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--footer-rule);
+      border: 0;
+      margin: 0;
+      transform-origin: left center;
+    }
+
+    .footer-headline {
+      margin: 32px 0 0;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+
+    .footer-headline .footer-muted {
+      color: var(--muted-6);
+    }
+
+    .footer-bottom {
+      margin-top: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-copyright {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--footer-copy);
+    }
+
+    .btn-white {
+      background-color: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-white:hover,
+    .btn-white:focus-visible {
+      background-color: #eeeeee;
+    }
+
+    .btn-white:active {
+      transform: translateY(1px);
+    }
+
+    /* Motion States (applied via JS only when motion is enabled) */
+    .js-motion [data-anim="fade-header"] {
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+    .js-motion [data-anim="fade-header"].is-visible {
+      opacity: 1;
+    }
+
+    .js-motion [data-anim="portrait-reveal"] {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 800ms var(--ease-out);
+    }
+    .js-motion [data-anim="portrait-reveal"] .hero-portrait {
+      transform: scale(1.03);
+      transition: transform 800ms var(--ease-out);
+    }
+    .js-motion [data-anim="portrait-reveal"].is-visible {
+      clip-path: inset(0 0 0 0);
+    }
+    .js-motion [data-anim="portrait-reveal"].is-visible .hero-portrait {
+      transform: scale(1);
+    }
+
+    .js-motion [data-anim="line-rise"] .line-inner {
+      transform: translateY(105%);
+      transition: transform 600ms var(--ease-out);
+    }
+    .js-motion [data-anim="line-rise"].is-visible .line-inner {
+      transform: translateY(0);
+    }
+
+    .js-motion [data-anim="footer-line"] .line-inner {
+      transform: translateY(105%);
+      transition: transform 700ms var(--ease-out);
+    }
+    .js-motion [data-anim="footer-line"].is-visible .line-inner {
+      transform: translateY(0);
+    }
+
+    .js-motion [data-anim="divider-draw"] {
+      transform: scaleY(0);
+      transition: transform 400ms var(--ease-out);
+    }
+    .js-motion [data-anim="divider-draw"].is-visible {
+      transform: scaleY(1);
+    }
+
+    .js-motion [data-anim="cred-fade"] {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+    .js-motion [data-anim="cred-fade"].is-visible {
+      opacity: 1;
+    }
+
+    .js-motion [data-anim="rule-draw"] {
+      transform: scaleX(0);
+      transition: transform 700ms var(--ease-line);
+    }
+    .js-motion [data-anim="rule-draw"].is-visible {
+      transform: scaleX(1);
+    }
+
+    .js-motion [data-anim="label-after-rule"] {
+      opacity: 0;
+      transition: opacity 320ms ease;
+    }
+    .js-motion [data-anim="label-after-rule"].is-visible {
+      opacity: 1;
+    }
+
+    .js-motion [data-anim="card-fade"] {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+    .js-motion [data-anim="card-fade"].is-visible {
+      opacity: 1;
+    }
+
+    .js-motion [data-anim="tile-reveal"] {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 500ms var(--ease-out);
+    }
+    .js-motion [data-anim="tile-reveal"] .work-wordmark {
+      transform: scale(0.97);
+      transition: transform 500ms var(--ease-out);
+    }
+    .js-motion [data-anim="tile-reveal"].is-visible {
+      clip-path: inset(0 0 0 0);
+    }
+    .js-motion [data-anim="tile-reveal"].is-visible .work-wordmark {
+      transform: scale(1);
+    }
+    .js-motion .work-item:hover [data-anim="tile-reveal"].is-visible .work-wordmark,
+    .js-motion .work-item:focus-visible [data-anim="tile-reveal"].is-visible .work-wordmark {
+      transform: scale(1.03);
+    }
+
+    /* Responsive: 800px and below */
+    @media (max-width: 800px) {
+      .page-column {
+        width: calc(100% - 40px);
+      }
+
+      .site-header {
+        height: 84px;
+      }
+
+      .monogram {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+      }
+
+      .site-nav {
+        gap: 18px;
+      }
+
+      .nav-link {
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .hero {
+        padding-top: 32px;
+        padding-bottom: 64px;
+      }
+
+      .hero-portrait-wrap {
+        width: 100%;
+      }
+
+      .hero-intro {
+        font-size: 28px;
+        line-height: 34px;
+        letter-spacing: -0.8px;
+      }
+
+      .credentials {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .credential-item {
+        padding: 16px 0;
+      }
+
+      .credential-item + .credential-item {
+        padding-left: 0;
+        border-top: 1px solid var(--divider-mobile);
+      }
+
+      .credential-divider {
+        display: none;
+      }
+
+      .section {
+        padding-top: 64px;
+        padding-bottom: 64px;
+      }
+
+      .services-section,
+      .expertise-section,
+      .work-section {
+        padding-bottom: 64px;
+      }
+
+      .section-heading,
+      .service-name,
+      .expertise-title,
+      .pricing-name {
+        font-size: 28px;
+        line-height: 34px;
+        letter-spacing: -0.8px;
+      }
+
+      .services-grid,
+      .expertise-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 48px;
+      }
+
+      .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 48px;
+      }
+
+      .work-tile-frame {
+        height: 110px;
+      }
+
+      .tile-rekan,
+      .tile-landing,
+      .tile-toko,
+      .tile-sales {
+        font-size: 20px;
+        line-height: 24px;
+      }
+
+      .tile-sasana,
+      .tile-taekwondo,
+      .tile-accounting {
+        font-size: 16px;
+        line-height: 20px;
+      }
+
+      .work-link-row {
+        padding: 8px 10px;
+      }
+
+      .work-name,
+      .work-open {
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .site-footer {
+        margin-top: 64px;
+        min-height: auto;
+        padding: 24px;
+      }
+
+      .footer-headline {
+        font-size: 28px;
+        line-height: 34px;
+        letter-spacing: -0.8px;
+      }
+
+      .footer-bottom {
+        margin-top: 80px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-white {
+        padding: 16px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 120ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="page-column">
+    <header class="site-header" data-anim="fade-header">
+      <a href="#top" class="monogram" aria-label="Nur Paujiana home">npaujiana.tech</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#introduction" class="nav-link">Introduction</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-portrait-wrap" data-anim="portrait-reveal">
+          <img
+            src="portrait.jpg"
+            alt="Portrait of Nur Paujiana wearing tinted glasses and a fleece jacket"
+            width="520"
+            height="340"
+            class="hero-portrait"
+            data-img="0"
+          >
+        </div>
+
+        <h1 class="hero-intro" data-anim="line-rise">
+          <span class="line-mask"><span class="line-inner">Nur Paujiana — Fullstack Web Developer &amp; Web Consultant.</span></span>
+          <span class="line-mask"><span class="line-inner intro-muted">I help businesses build websites that look premium, work smoothly,</span></span>
+          <span class="line-mask"><span class="line-inner intro-muted">and connect with customers.</span></span>
+        </h1>
+
+        <div class="credentials">
+          <div class="credential-item" data-anim="cred-fade">
+            <span class="credential-label">
+              <svg class="credential-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+              </svg>
+              BASED IN
+            </span>
+            <span class="credential-value">Indonesia — working globally</span>
+          </div>
+
+          <div class="credential-item" data-anim="cred-fade">
+            <span class="credential-divider" data-anim="divider-draw" aria-hidden="true"></span>
+            <span class="credential-label">
+              <svg class="credential-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+              </svg>
+              AVAILABLE FOR
+            </span>
+            <span class="credential-value">Projects, Freelance, &amp; Consulting</span>
+          </div>
+
+          <div class="credential-item" data-anim="cred-fade">
+            <span class="credential-divider" data-anim="divider-draw" aria-hidden="true"></span>
+            <span class="credential-label">
+              <svg class="credential-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+              </svg>
+              SERVICES
+            </span>
+            <span class="credential-value">Web Development, UI/UX, Strategy &amp; CRO</span>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-rule" data-anim="rule-draw" data-rule-target="label-intro">
+
+      <!-- Introduction -->
+      <section id="introduction" class="section">
+        <p id="label-intro" class="section-label" data-anim="label-after-rule">INTRODUCTION</p>
+        <h2 class="section-heading intro-heading" data-anim="line-rise">
+          <span class="line-mask"><span class="line-inner">Helping businesses stand out online with modern,</span></span>
+          <span class="line-mask"><span class="line-inner">mobile-friendly websites that connect with</span></span>
+          <span class="line-mask"><span class="line-inner">customers and strengthen their brand.</span></span>
+        </h2>
+      </section>
+
+      <hr class="section-rule" data-anim="rule-draw" data-rule-target="label-services">
+
+      <!-- Services -->
+      <section id="services" class="section services-section">
+        <p id="label-services" class="section-label" data-anim="label-after-rule">SERVICES</p>
+        <h2 class="section-heading services-heading">I create websites that are not only visually appealing but also functional and built to grow your business.</h2>
+        <p class="section-para">From landing pages to full business websites, I focus on clean design, smooth performance, and user experience that help your business connect better with customers.</p>
+
+        <div class="services-grid">
+          <article class="service-card" data-anim="card-fade">
+            <h3 class="service-name">Landing Page &amp; Business Website</h3>
+            <p class="service-desc">A modern, mobile-friendly website designed to present your business clearly and connect with your audience — perfect for service-based businesses, portfolios, or company profiles.</p>
+          </article>
+
+          <article class="service-card" data-anim="card-fade">
+            <h3 class="service-name">Online Store &amp; Product Catalog</h3>
+            <p class="service-desc">An online catalog or simple store that makes it easy for customers to browse your products and get in touch — ideal for small businesses, local sellers, or digital entrepreneurs.</p>
+          </article>
+
+          <article class="service-card" data-anim="card-fade">
+            <h3 class="service-name">Community &amp; Sports Website</h3>
+            <p class="service-desc">A simple website for your community, organization, or sport group — used for event information, announcements, member profiles, or basic registration systems.</p>
+          </article>
+
+          <article class="service-card" data-anim="card-fade">
+            <h3 class="service-name">Business Dashboard &amp; Simple Systems</h3>
+            <p class="service-desc">A custom dashboard or lightweight system to help manage business data in one place — such as product management, sales tracking, or simple accounting tools.</p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="section-rule" data-anim="rule-draw" data-rule-target="label-expertise">
+
+      <!-- Expertise -->
+      <section id="expertise" class="section expertise-section">
+        <p id="label-expertise" class="section-label" data-anim="label-after-rule">EXPERTISE</p>
+        <h2 class="section-heading">From design to development and strategy, I help businesses create websites that are not only visually appealing but also functional and built to grow.</h2>
+
+        <div class="expertise-grid">
+          <article class="expertise-card">
+            <h3 class="expertise-title">Web Development &amp; UI/UX Design</h3>
+            <p class="expertise-desc">I build modern, mobile-friendly websites that are fast, clean, and easy to use. Every design is created with both aesthetics and user experience in mind — so your website looks professional and works smoothly on any device.</p>
+          </article>
+
+          <article class="expertise-card">
+            <h3 class="expertise-title">Web Strategy &amp; CRO (Conversion Rate Optimization)</h3>
+            <p class="expertise-desc">I help businesses optimize their websites to attract the right audience and turn visitors into customers. From clear structure and persuasive copy to smart calls-to-action, I focus on making every page work harder for your business.</p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="section-rule" data-anim="rule-draw" data-rule-target="label-work">
+
+      <!-- Work -->
+      <section id="work" class="section work-section">
+        <div id="label-work" class="section-label-row" data-anim="label-after-rule">
+          <p class="section-label">WORK</p>
+          <span class="label-tag">LIVE DEMO</span>
+        </div>
+        <h2 class="section-heading">A selection of websites and digital products I’ve designed and developed — from business websites to custom systems.</h2>
+
+        <div class="work-grid">
+          <a href="https://rekandigital.web.id" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-tile-frame tile-rekan" data-anim="tile-reveal">
+              <span class="work-wordmark">Rekan Digital</span>
+            </div>
+            <div class="work-link-row">
+              <span class="work-name">Rekan Digital</span>
+              <span class="work-open">
+                Open
+                <span class="arrow-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </a>
+
+          <a href="https://sasana.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-tile-frame tile-sasana" data-anim="tile-reveal">
+              <span class="work-wordmark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12,3 22,20 2,20"></polygon>
+                </svg>
+                SASANA
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12,3 22,20 2,20"></polygon>
+                </svg>
+              </span>
+            </div>
+            <div class="work-link-row">
+              <span class="work-name">Sasana</span>
+              <span class="work-open">
+                Open
+                <span class="arrow-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </a>
+
+          <a href="https://taekwondo.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-tile-frame tile-taekwondo" data-anim="tile-reveal">
+              <span class="work-wordmark">TAEKWONDO</span>
+            </div>
+            <div class="work-link-row">
+              <span class="work-name">Taekwondo</span>
+              <span class="work-open">
+                Open
+                <span class="arrow-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </a>
+
+          <a href="https://landing.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-tile-frame tile-landing" data-anim="tile-reveal">
+              <span class="work-wordmark">Landing Page</span>
+            </div>
+            <div class="work-link-row">
+              <span class="work-name">Landing Page</span>
+              <span class="work-open">
+                Open
+                <span class="arrow-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </a>
+
+          <a href="https://toko-online.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-tile-frame tile-toko" data-anim="tile-reveal">
+              <span class="work-wordmark">Toko Online</span>
+            </div>
+            <div class="work-link-row">
+              <span class="work-name">Toko Online</span>
+              <span class="work-open">
+                Open
+                <span class="arrow-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </a>
+
+          <a href="https://sales.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-tile-frame tile-sales" data-anim="tile-reveal">
+              <span class="work-wordmark">sales dashboard</span>
+            </div>
+            <div class="work-link-row">
+              <span class="work-name">Sales Dashboard</span>
+              <span class="work-open">
+                Open
+                <span class="arrow-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </a>
+
+          <a href="https://accounting.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-tile-frame tile-accounting" data-anim="tile-reveal">
+              <span class="work-wordmark">ACCOUNTING</span>
+            </div>
+            <div class="work-link-row">
+              <span class="work-name">Accounting</span>
+              <span class="work-open">
+                Open
+                <span class="arrow-chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <hr class="section-rule" data-anim="rule-draw" data-rule-target="label-about">
+
+      <!-- About -->
+      <section id="about" class="section">
+        <p id="label-about" class="section-label" data-anim="label-after-rule">ABOUT</p>
+        <h2 class="section-heading">I’m Nur Paujiana — a fullstack web developer and web consultant helping businesses build modern, mobile-friendly websites that are not only visually appealing but also functional and easy to manage.</h2>
+
+        <div class="about-copy">
+          <p>With experience in web development, UI/UX design, and digital strategy, I focus on creating websites that solve real business problems — from landing pages and business websites to online stores and custom dashboards. I believe a good website is one that looks simple, works smoothly, and helps businesses connect better with their customers.</p>
+          <p>Whether you’re a small business owner, entrepreneur, or part of a community organization, I’m here to help you turn your ideas into a clean, professional, and user-friendly website.</p>
+        </div>
+
+        <a href="#services" class="btn btn-black">View Services</a>
+      </section>
+
+      <!-- Pricing: disembunyikan sementara
+      <hr class="section-rule" data-anim="rule-draw" data-rule-target="label-pricing">
+
+      <section id="pricing" class="section">
+        <p id="label-pricing" class="section-label" data-anim="label-after-rule">PRICING</p>
+        <h2 class="section-heading pricing-heading">Simple packages for your <strong>website</strong> needs.</h2>
+        <p class="section-para">Every project starts with understanding your business goals. I offer flexible pricing depending on your needs — whether it’s a landing page, business website, or a custom system.</p>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3 class="pricing-name">Landing Page / Business Website</h3>
+            <p class="pricing-price">Starting from Rp 1.500.000</p>
+            <a href="mailto:halo@npaujiana.tech?subject=Inquiry%20-%20Landing%20Page%20%2F%20Business%20Website" class="pricing-contact">
+              <span class="arrow-chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+              Contact
+            </a>
+          </article>
+
+          <article class="pricing-card">
+            <h3 class="pricing-name">Toko Online / Simple System</h3>
+            <p class="pricing-price">Starting from Rp 2.500.000</p>
+            <a href="mailto:halo@npaujiana.tech?subject=Inquiry%20-%20Toko%20Online%20%2F%20Simple%20System" class="pricing-contact">
+              <span class="arrow-chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+              Contact
+            </a>
+          </article>
+        </div>
+      </section>
+      -->
+
+      <hr class="section-rule" data-anim="rule-draw">
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div>
+        <hr class="footer-rule" data-anim="rule-draw">
+        <p class="footer-headline" data-anim="footer-line">
+          <span class="line-mask"><span class="line-inner">Let’s build a website that represents your business and</span></span>
+          <span class="line-mask"><span class="line-inner footer-muted">connects with your customers.</span></span>
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Nur Paujiana. All rights reserved.</p>
+        <a href="#top" class="btn btn-white">Back to top</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          return;
+        }
+
+        document.documentElement.classList.add('js-motion');
+
+        // On load choreography
+        var header = document.querySelector('[data-anim="fade-header"]');
+        var portrait = document.querySelector('[data-anim="portrait-reveal"]');
+        var heroIntro = document.querySelector('.hero-intro[data-anim="line-rise"]');
+        var credDividers = document.querySelectorAll('[data-anim="divider-draw"]');
+        var credItems = document.querySelectorAll('[data-anim="cred-fade"]');
+        var heroRule = document.querySelector('.hero + .section-rule[data-anim="rule-draw"]');
+
+        requestAnimationFrame(function () {
+          if (header) header.classList.add('is-visible');
+          if (portrait) portrait.classList.add('is-visible');
+
+          if (heroIntro) {
+            var heroLines = heroIntro.querySelectorAll('.line-inner');
+            heroLines.forEach(function (line, idx) {
+              line.style.transitionDelay = (300 + idx * 90) + 'ms';
+            });
+            heroIntro.classList.add('is-visible');
+          }
+
+          setTimeout(function () {
+            credDividers.forEach(function (div) {
+              div.classList.add('is-visible');
+            });
+            credItems.forEach(function (item, idx) {
+              item.style.transitionDelay = (idx * 80) + 'ms';
+              item.classList.add('is-visible');
+            });
+          }, 700);
+
+          if (heroRule) {
+            setTimeout(function () {
+              heroRule.classList.add('is-visible');
+              var targetId = heroRule.getAttribute('data-rule-target');
+              if (targetId) {
+                var lbl = document.getElementById(targetId);
+                if (lbl) {
+                  setTimeout(function () {
+                    lbl.classList.add('is-visible');
+                  }, 600);
+                }
+              }
+            }, 950);
+          }
+        });
+
+        // Scroll reveals
+        var io = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+
+            if (el.matches('[data-anim="rule-draw"]')) {
+              el.classList.add('is-visible');
+              var targetId = el.getAttribute('data-rule-target');
+              if (targetId) {
+                var lbl = document.getElementById(targetId);
+                if (lbl) {
+                  setTimeout(function () {
+                    lbl.classList.add('is-visible');
+                  }, 580);
+                }
+              }
+            } else if (el.matches('.intro-heading[data-anim="line-rise"]')) {
+              var lines = el.querySelectorAll('.line-inner');
+              lines.forEach(function (line, idx) {
+                line.style.transitionDelay = (idx * 80) + 'ms';
+              });
+              el.classList.add('is-visible');
+            } else if (el.matches('.services-grid')) {
+              var cards = el.querySelectorAll('[data-anim="card-fade"]');
+              cards.forEach(function (card, idx) {
+                card.style.transitionDelay = (idx * 70) + 'ms';
+                card.classList.add('is-visible');
+              });
+            } else if (el.matches('.work-grid')) {
+              var tiles = el.querySelectorAll('[data-anim="tile-reveal"]');
+              tiles.forEach(function (tile, idx) {
+                tile.style.transitionDelay = (idx * 60) + 'ms';
+                var wm = tile.querySelector('.work-wordmark');
+                if (wm) wm.style.transitionDelay = (idx * 60) + 'ms';
+                tile.classList.add('is-visible');
+              });
+            } else if (el.matches('.site-footer')) {
+              var fRule = el.querySelector('.footer-rule');
+              var fHeadline = el.querySelector('[data-anim="footer-line"]');
+              if (fRule) fRule.classList.add('is-visible');
+              if (fHeadline) {
+                var fLines = fHeadline.querySelectorAll('.line-inner');
+                fLines.forEach(function (line, idx) {
+                  line.style.transitionDelay = (220 + idx * 120) + 'ms';
+                });
+                fHeadline.classList.add('is-visible');
+              }
+            }
+
+            observer.unobserve(el);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.section-rule[data-anim="rule-draw"]').forEach(function (rule) {
+          if (rule !== heroRule) io.observe(rule);
+        });
+
+        var introHeading = document.querySelector('.intro-heading[data-anim="line-rise"]');
+        if (introHeading) io.observe(introHeading);
+
+        var servicesGrid = document.querySelector('.services-grid');
+        if (servicesGrid) io.observe(servicesGrid);
+
+        var workGrid = document.querySelector('.work-grid');
+        if (workGrid) io.observe(workGrid);
+
+        var footer = document.querySelector('.site-footer');
+        if (footer) io.observe(footer);
+      } catch (e) {
+        document.documentElement.classList.remove('js-motion');
+      }
+    })();
+  </script>
+</body>
+</html>
