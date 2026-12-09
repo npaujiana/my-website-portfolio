@@ -1,0 +1,11 @@
+name = "porto-chat"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+ROUTER_URL = "https://9router.npaujiana.tech/v1"
+MODEL = "chatbot-client"
+# Set to the site's origin once it's live, e.g. "https://npaujiana.tech"
+ALLOWED_ORIGIN = "*"
+
+# The API key is a secret, never a var:  npx wrangler secret put ROUTER_KEY
