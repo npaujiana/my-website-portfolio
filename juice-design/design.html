@@ -398,8 +398,14 @@
     .work-grid {
       margin-top: 96px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 1100px) {
+      .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .work-item {
@@ -408,99 +414,117 @@
       text-decoration: none;
     }
 
-    .work-tile-frame {
-      height: 150px;
+    /* Each project sits on a tinted stage: its desktop view in a browser window, its phone view in front. */
+    .work-stage {
+      position: relative;
+      aspect-ratio: 4 / 3;
       border-radius: 4px;
       overflow: hidden;
+      background-color: var(--stage, #f4f4f4);
+    }
+
+    .stage-clinic { --stage: #ece5de; }
+    .stage-dental { --stage: #e2e7e0; }
+    .stage-framer { --stage: #e9e5d6; }
+
+    .device-browser {
+      position: absolute;
+      left: 7%;
+      top: 10%;
+      width: 78%;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 28px 50px -24px rgba(0, 0, 0, 0.4);
+      transition: transform 500ms var(--ease-out);
+    }
+
+    .device-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
+      gap: 5px;
+      height: 22px;
+      padding: 0 10px;
+      background-color: #f3f3f3;
+      border-bottom: 1px solid #e4e4e4;
     }
 
-    .work-wordmark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
-      transition: transform 220ms var(--ease-out);
-      user-select: none;
+    .device-bar i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #d4d4d4;
     }
 
-    .work-item:hover .work-wordmark,
-    .work-item:focus-visible .work-wordmark {
-      transform: scale(1.03);
-    }
-
-    .tile-rekan {
-      background-color: #002b49;
-      color: #7fd3c5;
-      font-family: var(--font-serif);
-      font-size: 28px;
-      line-height: 32px;
-      font-weight: 400;
-      letter-spacing: -0.5px;
-    }
-
-    .tile-sasana {
-      background-color: #f8f8f8;
-      color: #111111;
+    .device-url {
+      margin: 0 auto;
+      padding: 0 10px;
+      border-radius: 6px;
+      background-color: #ffffff;
       font-family: var(--font-sans);
-      font-size: 22px;
-      line-height: 26px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-size: 9px;
+      line-height: 14px;
+      color: var(--muted-7);
+      white-space: nowrap;
     }
 
-    .tile-taekwondo {
-      background-color: #ff7032;
-      color: #111111;
-      font-family: var(--font-serif);
-      font-size: 24px;
-      line-height: 28px;
-      font-weight: 700;
-      letter-spacing: 1px;
+    /* Full-page screenshots pan from top to bottom and back, like a slow scroll through the site. */
+    .device-browser img,
+    .device-phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: 50% 0;
+      animation: shot-pan 20s ease-in-out infinite alternate;
     }
 
-    .tile-landing {
-      background-color: #1d211c;
-      color: #ffffff;
-      font-family: var(--font-serif);
-      font-size: 26px;
-      line-height: 30px;
-      font-weight: 400;
-      letter-spacing: -0.5px;
+    .device-browser img { aspect-ratio: 16 / 10; }
+    .device-phone img { aspect-ratio: 9 / 19.5; }
+
+    /* Wait for the card to be revealed before panning. */
+    .js-motion [data-anim="tile-reveal"]:not(.is-visible) img {
+      animation-play-state: paused;
     }
 
-    .tile-toko {
-      background-color: #07191b;
-      color: #c9c9c9;
-      font-family: var(--font-serif);
-      font-size: 26px;
-      line-height: 30px;
-      font-weight: 400;
-      letter-spacing: -0.3px;
+    @keyframes shot-pan {
+      0%, 8% { object-position: 50% 0; }
+      92%, 100% { object-position: 50% 100%; }
     }
 
-    .tile-sales {
-      background-color: #071318;
-      color: #ffffff;
-      font-family: var(--font-serif);
-      font-size: 25px;
-      line-height: 28px;
-      font-weight: 400;
-      letter-spacing: -0.4px;
+    .device-phone {
+      position: absolute;
+      right: 6%;
+      bottom: 7%;
+      width: 22%;
+      border: 4px solid var(--ink);
+      border-radius: 16% / 7.5%;
+      overflow: hidden;
+      background-color: var(--ink);
+      box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.5);
+      transition: transform 500ms var(--ease-out);
     }
 
-    .tile-accounting {
-      background-color: #f8f8fa;
-      color: #111111;
-      font-family: var(--font-serif);
-      font-size: 22px;
-      line-height: 26px;
-      font-weight: 400;
-      letter-spacing: 1.5px;
+    .device-phone::before {
+      content: '';
+      position: absolute;
+      top: 2.5%;
+      left: 50%;
+      width: 30%;
+      height: 2.6%;
+      border-radius: 99px;
+      background-color: var(--ink);
+      transform: translateX(-50%);
+    }
+
+    .work-item:hover .device-browser,
+    .work-item:focus-visible .device-browser {
+      transform: translateY(-4px);
+    }
+
+    .work-item:hover .device-phone,
+    .work-item:focus-visible .device-phone {
+      transform: translateY(-10px);
     }
 
     .work-link-row {
@@ -518,7 +542,14 @@
       font-size: 15px;
       line-height: 24px;
       font-weight: 400;
-      color: var(--muted-6);
+      color: var(--ink);
+    }
+
+    .work-name small {
+      display: block;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted-7);
     }
 
     .work-open {
@@ -823,19 +854,8 @@
       clip-path: inset(100% 0 0 0);
       transition: clip-path 500ms var(--ease-out);
     }
-    .js-motion [data-anim="tile-reveal"] .work-wordmark {
-      transform: scale(0.97);
-      transition: transform 500ms var(--ease-out);
-    }
     .js-motion [data-anim="tile-reveal"].is-visible {
       clip-path: inset(0 0 0 0);
-    }
-    .js-motion [data-anim="tile-reveal"].is-visible .work-wordmark {
-      transform: scale(1);
-    }
-    .js-motion .work-item:hover [data-anim="tile-reveal"].is-visible .work-wordmark,
-    .js-motion .work-item:focus-visible [data-anim="tile-reveal"].is-visible .work-wordmark {
-      transform: scale(1.03);
     }
 
     /* Responsive: 800px and below */
@@ -928,28 +948,28 @@
       }
 
       .work-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        grid-template-columns: 1fr;
+        gap: 32px;
         margin-top: 48px;
       }
 
-      .work-tile-frame {
-        height: 110px;
+      .device-bar {
+        height: 16px;
+        gap: 4px;
+        padding: 0 7px;
       }
 
-      .tile-rekan,
-      .tile-landing,
-      .tile-toko,
-      .tile-sales {
-        font-size: 20px;
-        line-height: 24px;
+      .device-bar i {
+        width: 5px;
+        height: 5px;
       }
 
-      .tile-sasana,
-      .tile-taekwondo,
-      .tile-accounting {
-        font-size: 16px;
-        line-height: 20px;
+      .device-url {
+        display: none;
+      }
+
+      .device-phone {
+        border-width: 3px;
       }
 
       .work-link-row {
@@ -1475,7 +1495,8 @@
       .chat-msg,
       .chat-hand,
       .chat-greet,
-      .chat-typing span {
+      .chat-typing span,
+      .work-stage img {
         animation: none !important;
         transition: none !important;
       }
@@ -1645,12 +1666,18 @@
         <h2 class="section-heading">A selection of websites and digital products I’ve designed and developed — from business websites to custom systems.</h2>
 
         <div class="work-grid">
-          <a href="https://rekandigital.web.id" target="_blank" rel="noopener noreferrer" class="work-item">
-            <div class="work-tile-frame tile-rekan" data-anim="tile-reveal">
-              <span class="work-wordmark">Rekan Digital</span>
+          <a href="https://demo-web-clinic.npaujiana.tech/" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-stage stage-clinic" data-anim="tile-reveal">
+              <div class="device-browser">
+                <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span class="device-url">demo-web-clinic.npaujiana.tech</span></div>
+                <img src="work/clinic-desktop.webp" width="960" height="3733" loading="lazy" alt="VenDe Aesthetic Clinic website on a desktop screen">
+              </div>
+              <div class="device-phone">
+                <img src="work/clinic-phone.webp" width="480" height="4431" loading="lazy" alt="VenDe Aesthetic Clinic website on a phone">
+              </div>
             </div>
             <div class="work-link-row">
-              <span class="work-name">Rekan Digital</span>
+              <span class="work-name">VenDe Aesthetic Clinic<small>Multi-branch clinic site with booking and chat</small></span>
               <span class="work-open">
                 Open
                 <span class="arrow-chip" aria-hidden="true">
@@ -1663,20 +1690,18 @@
             </div>
           </a>
 
-          <a href="https://sasana.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
-            <div class="work-tile-frame tile-sasana" data-anim="tile-reveal">
-              <span class="work-wordmark">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="12,3 22,20 2,20"></polygon>
-                </svg>
-                SASANA
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="12,3 22,20 2,20"></polygon>
-                </svg>
-              </span>
+          <a href="https://demo-klinik-gigi.npaujiana.tech/" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-stage stage-dental" data-anim="tile-reveal">
+              <div class="device-browser">
+                <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span class="device-url">demo-klinik-gigi.npaujiana.tech</span></div>
+                <img src="work/dental-desktop.webp" width="960" height="3733" loading="lazy" alt="Avenne Dental Studio website on a desktop screen">
+              </div>
+              <div class="device-phone">
+                <img src="work/dental-phone.webp" width="480" height="4431" loading="lazy" alt="Avenne Dental Studio website on a phone">
+              </div>
             </div>
             <div class="work-link-row">
-              <span class="work-name">Sasana</span>
+              <span class="work-name">Avenne Dental Studio<small>Dental clinic site with services and appointments</small></span>
               <span class="work-open">
                 Open
                 <span class="arrow-chip" aria-hidden="true">
@@ -1689,84 +1714,18 @@
             </div>
           </a>
 
-          <a href="https://taekwondo.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
-            <div class="work-tile-frame tile-taekwondo" data-anim="tile-reveal">
-              <span class="work-wordmark">TAEKWONDO</span>
+          <a href="https://framer.npaujiana.tech/" target="_blank" rel="noopener noreferrer" class="work-item">
+            <div class="work-stage stage-framer" data-anim="tile-reveal">
+              <div class="device-browser">
+                <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span class="device-url">framer.npaujiana.tech</span></div>
+                <img src="work/framer-desktop.webp" width="960" height="3733" loading="lazy" alt="LearnPath website on a desktop screen">
+              </div>
+              <div class="device-phone">
+                <img src="work/framer-phone.webp" width="480" height="4431" loading="lazy" alt="LearnPath website on a phone">
+              </div>
             </div>
             <div class="work-link-row">
-              <span class="work-name">Taekwondo</span>
-              <span class="work-open">
-                Open
-                <span class="arrow-chip" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </span>
-              </span>
-            </div>
-          </a>
-
-          <a href="https://landing.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
-            <div class="work-tile-frame tile-landing" data-anim="tile-reveal">
-              <span class="work-wordmark">Landing Page</span>
-            </div>
-            <div class="work-link-row">
-              <span class="work-name">Landing Page</span>
-              <span class="work-open">
-                Open
-                <span class="arrow-chip" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </span>
-              </span>
-            </div>
-          </a>
-
-          <a href="https://toko-online.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
-            <div class="work-tile-frame tile-toko" data-anim="tile-reveal">
-              <span class="work-wordmark">Toko Online</span>
-            </div>
-            <div class="work-link-row">
-              <span class="work-name">Toko Online</span>
-              <span class="work-open">
-                Open
-                <span class="arrow-chip" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </span>
-              </span>
-            </div>
-          </a>
-
-          <a href="https://sales.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
-            <div class="work-tile-frame tile-sales" data-anim="tile-reveal">
-              <span class="work-wordmark">sales dashboard</span>
-            </div>
-            <div class="work-link-row">
-              <span class="work-name">Sales Dashboard</span>
-              <span class="work-open">
-                Open
-                <span class="arrow-chip" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </span>
-              </span>
-            </div>
-          </a>
-
-          <a href="https://accounting.npaujiana.tech" target="_blank" rel="noopener noreferrer" class="work-item">
-            <div class="work-tile-frame tile-accounting" data-anim="tile-reveal">
-              <span class="work-wordmark">ACCOUNTING</span>
-            </div>
-            <div class="work-link-row">
-              <span class="work-name">Accounting</span>
+              <span class="work-name">LearnPath<small>Course launch landing page for coaches</small></span>
               <span class="work-open">
                 Open
                 <span class="arrow-chip" aria-hidden="true">
@@ -2225,9 +2184,7 @@
             } else if (el.matches('.work-grid')) {
               var tiles = el.querySelectorAll('[data-anim="tile-reveal"]');
               tiles.forEach(function (tile, idx) {
-                tile.style.transitionDelay = (idx * 60) + 'ms';
-                var wm = tile.querySelector('.work-wordmark');
-                if (wm) wm.style.transitionDelay = (idx * 60) + 'ms';
+                tile.style.transitionDelay = (idx * 120) + 'ms';
                 tile.classList.add('is-visible');
               });
             } else if (el.matches('.site-footer')) {
