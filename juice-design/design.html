@@ -78,6 +78,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100; /* below the chat (120) */
+      background-color: var(--ground);
+      /* the header sits in the page column; paint its background edge to edge */
+      box-shadow: 0 0 0 100vmax var(--ground);
+      clip-path: inset(0 -100vmax);
+    }
+
+    html {
+      scroll-padding-top: 100px; /* anchor jumps land below the sticky header */
     }
 
     .monogram {
@@ -835,6 +846,10 @@
 
       .site-header {
         height: 84px;
+      }
+
+      html {
+        scroll-padding-top: 84px;
       }
 
       .monogram {
